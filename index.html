@@ -24,7 +24,6 @@
       color: #666;
       font-size: 0.95rem;
     }
-    /* 表紙一覧のグリッドレイアウト */
     .book-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -51,7 +50,7 @@
     .book-cover {
       width: 120px;
       height: 170px;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 4px;
       background-color: #e0e0d8;
       margin-bottom: 10px;
@@ -67,7 +66,6 @@
       font-size: 0.8rem;
       color: #666;
     }
-    /* 詳細ポップアップ（モーダル） */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -111,7 +109,7 @@
     .modal-cover {
       width: 110px;
       height: 155px;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 4px;
       flex-shrink: 0;
       background-color: #e0e0d8;
@@ -149,10 +147,9 @@
 
   <main class="book-grid" id="bookGrid"></main>
 
-  <!-- 詳細表示用の枠 -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal-content">
-      <button class="close-btn" id="closeBtn">&times;</button>
+      <button class="close-btn" id="closeBtn" aria-label="閉じる">&times;</button>
       <div class="modal-header">
         <img class="modal-cover" id="modalCover" src="" alt="表紙">
         <div class="modal-meta">
@@ -167,20 +164,20 @@
   </div>
 
   <script>
-    // ▼ 本を増やすときは、この { ... } のブロックをコピーして追加します
     const books = [
       {
         title: "サンプル書籍タイトル 1",
         author: "山田 太郎",
         date: "2026年11月 読了",
         rating: "★★★★★",
-        // ISBNコード（ハイフンなし13桁）を入れると公開書誌APIから表紙を自動取得します
         isbn: "9784049127362",
+        // リポジトリ内の画像を使う場合は coverUrl を指定できます
+        // coverUrl: "./images/sample.jpg",
         review: "ここに読んだ感想や印象に残ったフレーズを書きます。\n改行もそのまま反映されます。\n\n・学びになったポイント1\n・学びになったポイント2"
       },
       {
         title: "アルジャーノンに花束を",
-        author: "ダニエル　キース",
+        author: "ダニエル・キース",
         date: "2026年12月 読了",
         rating: "★★★★☆",
         isbn: "9784150413330",
@@ -192,29 +189,50 @@
     const overlay = document.getElementById("modalOverlay");
     const closeBtn = document.getElementById("closeBtn");
 
-    // 表紙画像のURLを生成（画像がない場合はダミー画像を表示）
-    function getCoverUrl(book) {
-      if (book.coverUrl) return book.coverUrl;
-      if (book.isbn) return `https://cover.openbd.jp/${book.isbn}.jpg`;
-      return "https://placehold.co/120x170/e0e0d8/555555?text=No+Cover";
+    // 表紙候補を順番に試し、取得できない場合はダミー画像を表示する
+    function setCoverImage(imageElement, book) {
+      const isbn = String(book.isbn || "").replace(/[-\s]/g, "");
+      const candidates = [
+        book.coverUrl,
+        isbn ? `https://cover.openbd.jp/${isbn}.jpg` : null,
+        isbn ? `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg` : null,
+        "https://placehold.co/120x170/e0e0d8/555555?text=No+Cover"
+      ].filter(Boolean);
+
+      let candidateIndex = 0;
+
+      imageElement.onerror = () => {
+        candidateIndex += 1;
+        if (candidateIndex < candidates.length) {
+          imageElement.src = candidates[candidateIndex];
+        }
+      };
+
+      imageElement.src = candidates[candidateIndex];
     }
 
-    // 一覧カードを生成
     books.forEach((book) => {
       const card = document.createElement("div");
       card.className = "book-card";
-      const coverSrc = getCoverUrl(book);
 
-      card.innerHTML = `
-        <img class="book-cover" src="${coverSrc}" alt="${book.title}"
-             onerror="this.src='https://placehold.co/120x170/e0e0d8/555555?text=No+Cover'">
-        <div class="book-title">${book.title}</div>
-        <div class="book-author">${book.author}</div>
-      `;
+      const cover = document.createElement("img");
+      cover.className = "book-cover";
+      cover.alt = `${book.title}の表紙`;
+      setCoverImage(cover, book);
 
-      // クリック時に詳細ポップアップを開く
+      const title = document.createElement("div");
+      title.className = "book-title";
+      title.textContent = book.title;
+
+      const author = document.createElement("div");
+      author.className = "book-author";
+      author.textContent = book.author;
+
+      card.append(cover, title, author);
+
       card.addEventListener("click", () => {
-        document.getElementById("modalCover").src = coverSrc;
+        const modalCover = document.getElementById("modalCover");
+        setCoverImage(modalCover, book);
         document.getElementById("modalTitle").textContent = book.title;
         document.getElementById("modalAuthor").textContent = `著者：${book.author}`;
         document.getElementById("modalDate").textContent = `読了日：${book.date}`;
@@ -226,13 +244,13 @@
       grid.appendChild(card);
     });
 
-    // 閉じる処理
     closeBtn.addEventListener("click", () => overlay.classList.remove("active"));
-    overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) overlay.classList.remove("active");
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) overlay.classList.remove("active");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") overlay.classList.remove("active");
     });
   </script>
-</body>
-</html>
 </body>
 </html>
