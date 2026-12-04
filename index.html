@@ -142,7 +142,7 @@
 
   <header>
     <h1>📚 読書記録</h1>
-    <p>表紙をクリックすると感想やメモが読めます</p>
+    <p>表紙をクリックすると書籍情報が読めます</p>
   </header>
 
   <main class="book-grid" id="bookGrid"></main>
@@ -159,7 +159,7 @@
           <p id="modalRating"></p>
         </div>
       </div>
-      <div class="modal-review" id="modalReview"></div>
+      <div class="modal-review" id="modalReview" hidden></div>
     </div>
   </div>
 
@@ -170,8 +170,7 @@
         author: "村瀬健",
         date: "2021年11月 読了",
         rating: "★★★★★",
-        // リポジトリ内の画像を使う場合は coverUrl を指定できます
-         coverUrl: "covers/西由比ヶ浜駅の神様.jpg",
+        coverUrl: "covers/西由比ヶ浜駅の神様.jpg",
         review: "身近な人のやさしさやぬくもりの大切さを教えてくれる本。今いる人たちを大事ににしようと思える。"
       },
       {
@@ -183,14 +182,48 @@
         coverUrl: "covers/アルジャーノンに花束を.jpg",
         review: "手術をする前の自分と後の自分を比較して自分の存在についての葛藤の描写が心に残った。"
       },
-      {
-        title: "777",
-        author: "伊坂幸太郎",
-        date: "2026年 読了",
-        rating: "★★★★★",
-        coverUrl: "covers/777.jpg",
-        review: "テンポ感がよく緊張感が感じとれてよかった主人公が不運という設定もあって登場人物が持つ才能に対して悪い面にも目を向けているのが考えさせられた。"
-      }
+      { title: "777", author: "伊坂幸太郎", date: "2026年 読了", rating: "★★★★★", coverUrl: "covers/777.jpg" },
+      { title: "15歳のテロリスト", coverUrl: "covers/15歳のテロリスト.jpg" },
+      { title: "AX アックス", coverUrl: "covers/AX アックス.jpg" },
+      { title: "PK", coverUrl: "covers/PK.jpg" },
+      { title: "いつか、彼女を殺せますように", coverUrl: "covers/いつか、彼女を殺せますように.jpg" },
+      { title: "この世界にiをこめて", coverUrl: "covers/この世界にiをこめて.jpg" },
+      { title: "さよなら", coverUrl: "covers/さよなら.jpg" },
+      { title: "ただそれだけでよかったんです", coverUrl: "covers/ただそれだけでよかったんです.jpg" },
+      { title: "どうか彼女が死にますように", coverUrl: "covers/どうか彼女が死にますように.jpg" },
+      { title: "ようこそヒュナム洞書店へ", coverUrl: "covers/ようこそヒュナム洞書店へ.jpg" },
+      { title: "グラスホッパー", coverUrl: "covers/グラスホッパー.jpg" },
+      { title: "サブマリン", coverUrl: "covers/サブマリン.jpg" },
+      { title: "チルドレン", coverUrl: "covers/チルドレン.jpg" },
+      { title: "パーティ", coverUrl: "covers/パーティ.jpg" },
+      { title: "ブレーキ", coverUrl: "covers/ブレーキ.jpg" },
+      { title: "ヘガデル1", coverUrl: "covers/ヘガデル1.jpg" },
+      { title: "ヘガデル2", coverUrl: "covers/ヘガデル2.jpg" },
+      { title: "世界で一番透き通った物語", coverUrl: "covers/世界で一番透き通った物語.jpg" },
+      { title: "僕が僕をやめる日", coverUrl: "covers/僕が僕をやめる日.jpg" },
+      { title: "切手がとても高い郵便局で", coverUrl: "covers/切手がとても高い郵便局で.jpg" },
+      { title: "君が最後に遺した歌", coverUrl: "covers/君が最後に遺した歌.jpg" },
+      { title: "君は雪を見ることができない", coverUrl: "covers/君は雪を見ることができない.jpg" },
+      { title: "吸血鬼と呪いの森", coverUrl: "covers/吸血鬼と呪いの森.jpg" },
+      { title: "呪護", coverUrl: "covers/呪護.jpg" },
+      { title: "完璧な小説ができるまで", coverUrl: "covers/完璧な小説ができるまで.jpg" },
+      { title: "少年殉教者", coverUrl: "covers/少年殉教者.jpg" },
+      { title: "恋に至る病", coverUrl: "covers/恋に至る病.jpg" },
+      { title: "昔僕が死んだ家", coverUrl: "covers/昔僕が死んだ家.jpg" },
+      { title: "暗闇の非行少年たち", coverUrl: "covers/暗闇の非行少年たち.jpg" },
+      { title: "月まで3キロ", coverUrl: "covers/月まで3キロ.jpg" },
+      { title: "本を愛した彼女と彼女の本の物語", coverUrl: "covers/本を愛した彼女と彼女の本の物語.jpg" },
+      { title: "殺人ライセンス", coverUrl: "covers/殺人ライセンス.jpg" },
+      { title: "犯人は僕だけが知っている", coverUrl: "covers/犯人は僕だけが知っている.jpg" },
+      { title: "珍名ばかりが狙われる 連続殺人鬼ヤマダの息子", coverUrl: "covers/珍名ばかりが狙われる 連続殺人鬼ヤマダの息子.jpg" },
+      { title: "病に至る恋", coverUrl: "covers/病に至る恋.jpg" },
+      { title: "監獄に生きる君たちへ", coverUrl: "covers/監獄に生きる君たちへ.jpg" },
+      { title: "眠れない夜は羊を探して", coverUrl: "covers/眠れない夜は羊を探して.jpg" },
+      { title: "神様の絆創膏", coverUrl: "covers/神様の絆創膏.jpg" },
+      { title: "親愛なる怪盗たちに告ぐ", coverUrl: "covers/親愛なる怪盗たちに告ぐ.jpg" },
+      { title: "逆ソクラテス", coverUrl: "covers/逆ソクラテス.jpg" },
+      { title: "青空の向こう", coverUrl: "covers/青空の向こう.jpg" },
+      { title: "黒き荒野の果て", coverUrl: "covers/黒き荒野の果て.jpg" }
     ];
 
     const grid = document.getElementById("bookGrid");
@@ -208,14 +241,12 @@
       ].filter(Boolean);
 
       let candidateIndex = 0;
-
       imageElement.onerror = () => {
         candidateIndex += 1;
         if (candidateIndex < candidates.length) {
           imageElement.src = candidates[candidateIndex];
         }
       };
-
       imageElement.src = candidates[candidateIndex];
     }
 
@@ -232,20 +263,24 @@
       title.className = "book-title";
       title.textContent = book.title;
 
-      const author = document.createElement("div");
-      author.className = "book-author";
-      author.textContent = book.author;
-
-      card.append(cover, title, author);
+      card.append(cover, title);
+      if (book.author) {
+        const author = document.createElement("div");
+        author.className = "book-author";
+        author.textContent = book.author;
+        card.appendChild(author);
+      }
 
       card.addEventListener("click", () => {
         const modalCover = document.getElementById("modalCover");
         setCoverImage(modalCover, book);
         document.getElementById("modalTitle").textContent = book.title;
-        document.getElementById("modalAuthor").textContent = `著者：${book.author}`;
-        document.getElementById("modalDate").textContent = `読了日：${book.date}`;
-        document.getElementById("modalRating").textContent = `評価：${book.rating}`;
-        document.getElementById("modalReview").textContent = book.review;
+        document.getElementById("modalAuthor").textContent = book.author ? `著者：${book.author}` : "";
+        document.getElementById("modalDate").textContent = book.date ? `読了日：${book.date}` : "";
+        document.getElementById("modalRating").textContent = book.rating ? `評価：${book.rating}` : "";
+        const review = document.getElementById("modalReview");
+        review.textContent = book.review || "";
+        review.hidden = !book.review;
         overlay.classList.add("active");
       });
 
