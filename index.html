@@ -250,7 +250,14 @@
       imageElement.src = candidates[candidateIndex];
     }
 
-    books.forEach((book) => {
+    const authorCollator = new Intl.Collator("ja");
+    const sortedBooks = [...books].sort((a, b) => {
+      if (!a.author) return b.author ? 1 : 0;
+      if (!b.author) return -1;
+      return authorCollator.compare(a.author, b.author);
+    });
+
+    sortedBooks.forEach((book) => {
       const card = document.createElement("div");
       card.className = "book-card";
 
